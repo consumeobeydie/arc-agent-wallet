@@ -17,6 +17,8 @@ export default function Home() {
     import("@circle-fin/w3s-pw-web-sdk").then(({ W3SSdk }) => {
       const sdk = new W3SSdk({ appSettings: { appId: CIRCLE_APP_ID } });
       sdkRef.current = sdk;
+      const deviceId = sdk.getDeviceId();
+      addLog("Device ID: " + deviceId);
       addLog("Circle Web SDK initialized");
       setStep("ready");
     });
